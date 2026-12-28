@@ -1,6 +1,6 @@
 # Rewind
 
-A streaming SQL engine that runs on several machines, and a simulator that crashes it. One number
+A streaming SQL engine that splits its work over several workers, and a simulator that crashes it. One number
 decides every crash, delay and lost message, so any failure can be played again.
 
 **1,104,778 crashes in 450,000 simulated runs, and no reader ever got a wrong answer.**
