@@ -1,0 +1,27 @@
+[package]
+name = "rewind"
+version = "0.1.0"
+edition = "2024"
+description = "A streaming SQL engine whose crashes can be replayed from one number"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+serde_json = "1.0.157"
+# The default features need a C compiler.
+sqlparser = { version = "0.64.0", default-features = false, features = ["std"] }
+
+[profile.release]
+debug = 1
+
+# The simulator runs millions of seeds, so tests need the optimiser too.
+[profile.test]
+opt-level = 2
+
+[profile.wasm]
+inherits = "release"
+opt-level = "s"
+debug = 0
+lto = true
+strip = true

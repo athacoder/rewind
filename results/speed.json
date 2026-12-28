@@ -1,0 +1,108 @@
+{
+ "duckdb": "2.0.1",
+ "workers": 4,
+ "batch": 1000,
+ "batches": 40,
+ "sizes": [
+  {
+   "orders": 10000,
+   "rewind": {
+    "median": 35.13,
+    "low": 30.23,
+    "high": 39.69
+   },
+   "duckdb": {
+    "median": 12.41,
+    "low": 11.34,
+    "high": 13.28
+   },
+   "duckdbQuery": {
+    "median": 3.76,
+    "low": 3.14,
+    "high": 4.28
+   },
+   "loadSeconds": 0.03,
+   "restartSeconds": 0.03
+  },
+  {
+   "orders": 100000,
+   "rewind": {
+    "median": 33.97,
+    "low": 28.18,
+    "high": 41.94
+   },
+   "duckdb": {
+    "median": 15.38,
+    "low": 14.13,
+    "high": 17.06
+   },
+   "duckdbQuery": {
+    "median": 5.64,
+    "low": 4.43,
+    "high": 6.89
+   },
+   "loadSeconds": 0.09,
+   "restartSeconds": 0.05
+  },
+  {
+   "orders": 1000000,
+   "rewind": {
+    "median": 35.7,
+    "low": 29.52,
+    "high": 67.19
+   },
+   "duckdb": {
+    "median": 26.59,
+    "low": 24.36,
+    "high": 29.28
+   },
+   "duckdbQuery": {
+    "median": 13.54,
+    "low": 11.84,
+    "high": 16.49
+   },
+   "loadSeconds": 0.89,
+   "restartSeconds": 0.21
+  },
+  {
+   "orders": 3000000,
+   "rewind": {
+    "median": 34.2,
+    "low": 29.97,
+    "high": 42.94
+   },
+   "duckdb": {
+    "median": 43.67,
+    "low": 41.56,
+    "high": 54.72
+   },
+   "duckdbQuery": {
+    "median": 27.56,
+    "low": 25.88,
+    "high": 29.41
+   },
+   "loadSeconds": 3.05,
+   "restartSeconds": 0.64
+  },
+  {
+   "orders": 6000000,
+   "rewind": {
+    "median": 33.76,
+    "low": 28.6,
+    "high": 40.09
+   },
+   "duckdb": {
+    "median": 79.65,
+    "low": 75.5,
+    "high": 86.56
+   },
+   "duckdbQuery": {
+    "median": 59.16,
+    "low": 55.56,
+    "high": 64.67
+   },
+   "loadSeconds": 6.98,
+   "restartSeconds": 1.63
+  }
+ ]
+}
