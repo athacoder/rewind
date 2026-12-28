@@ -63,7 +63,7 @@ function Page({ study }: { study: Study }) {
           {n(total("crashes"))} crashes, {total("wrong") === 0 ? "no" : n(total("wrong"))} wrong answers
         </h1>
         <p className="lead">
-          Rewind keeps the answer to a SQL query up to date while rows come in. It runs on several machines, and each of
+          Rewind keeps the answer to a SQL query up to date while rows come in. Several workers share the work, and each of
           them can die at any moment. To see whether it survives that, I put the whole cluster into a simulator where one
           number decides every crash, every delay and every lost message. The same number always gives the same run, so
           any failure can be played again.

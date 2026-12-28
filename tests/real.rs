@@ -4,7 +4,7 @@
 use std::io::Read;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
-use std::sync::atomic::Ordering;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -89,16 +89,24 @@ fn a_killed_process_goes_on_where_it_was() {
         }
         (kills, answers)
     };
-    let seeds: Vec<u64> = (100..112).collect();
-    let (mut kills, mut answers) = (0, 0);
+    // On a fast computer a run can end before its kill, so more runs follow until there were enough.
+    let (next, kills, answers) = (AtomicU64::new(100), AtomicU64::new(0), AtomicU64::new(0));
     thread::scope(|s| {
-        let parts: Vec<_> =
-            seeds.chunks(2).map(|c| s.spawn(move || c.iter().map(|x| one(*x)).collect::<Vec<_>>())).collect();
-        for (k, a) in parts.into_iter().flat_map(|p| p.join().unwrap()) {
-            kills += k;
-            answers += a;
+        for _ in 0..6 {
+            s.spawn(|| {
+                loop {
+                    let seed = next.fetch_add(1, Ordering::Relaxed);
+                    if seed >= 400 || seed >= 112 && kills.load(Ordering::Relaxed) >= 50 {
+                        break;
+                    }
+                    let (k, a) = one(seed);
+                    kills.fetch_add(k, Ordering::Relaxed);
+                    answers.fetch_add(a, Ordering::Relaxed);
+                }
+            });
         }
     });
+    let (kills, answers) = (kills.into_inner(), answers.into_inner());
     println!("{kills} kills, {answers} answers checked");
     assert!(kills >= 50 && answers >= 200, "{kills} kills, {answers} answers");
 }
